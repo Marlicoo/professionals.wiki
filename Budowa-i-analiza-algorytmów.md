@@ -1,4 +1,4 @@
-Marlena Kuć
+### Marlena Kuć
 
 # Opis problemu
 
@@ -15,7 +15,24 @@ array zbiór A
 array zbiór B
 int n
 ```
+
+Pierwsze proponowane rozwiązanie bazuje na jednej procedurze `test`, która na wejściu przyjmuje trzy powyższe parametry. Pierwszym krokiem jest określenie długości dwóch zbiorów. Algorytmy zwracające liczbę elementów tablicy stanowią część bibliotek standardowych we wszystkich językach programowania. Liczba elementów zbioru `A` przypisana zostaje do zmiennej pomocniczej `len_A`, natomiast liczba elementów zbioru `B` do zmiennej pomocniczej `len_B`. W procedurze należy też utworzyć dodatkowe dwie zmienne pomocnicze `i` oraz `j` ustawione na 0. Zmienne te będą wykorzystywane w pętli do ustawiania ideksów dwóch tablic otrzymanych na wejsciu. Zmienna `i` trzyma wartość aktualnego indeksu zbioru `A`, natomiast zmienna `j` wartość indeksu zbioru `B`. Pętlą wykorzystywaną do zwrócenia różnicy zbiorów mniejszych od zadanej liczby naturalnej jest pętla '`while`. Warunek w pętli zostaje określony następująco: dopóki indeks `i` jest mniejszy od `len_A` oraz indeks `j` jest mniejszy od `len_B` oraz wartość `A[i]` jest mniejsza od zadanej liczby naturalnej `n` wykonuj
+
+
+
+Zadany algorytm `test` można podzielić na dwie podprocedury:
+1.  `diff`, która na wejściu przyjmuje dwa zbiory `A` i `B` a na wyjściu zwraca różnicę zbiorów - zbiór `C`
+2. `tests2`, która na wejściu przyjmuje zbiór `C` oraz zadaną liczbę naturalną `n`, a na wyjściu zwraca podzbiór zbioru `C`, którego elementy są mniejsze od `n` 
+
+### Podprocedura `diff`
+
+Algorytm zwracający różnicę dwóch zbiorów jest w algorytmice tematem dobrze rozwinętym i w zadanym algorytmie wykorzstane zostanie istniejące rozwiązanie. 
+1. Longest Common Subsequence, czyli Najdłuższy Wspólny Podciąg jest algorytmem wykorzystywanym współcześnie 
+2. Paul Heckel’s diff algorithm
+3. EUGENE W. MYERS
+
 Zadany algorytm składa się z dwóch części:
-1. Różnica zbiorów
-2. ttt
+1. Różnica zbiorów `A` i `B` - return zbiór `C`
+2. Return podzbior `C`, którego elementy są mniejsze od `n`
+
 Pierwszym z pytań przy budowe algorytmu było to czy lepszy efekt osiągnie się zaczynając od podprocedury `diff`, która przyjmuje na wejściu dwa parametry: `tablica_1` i `tablica_2`
