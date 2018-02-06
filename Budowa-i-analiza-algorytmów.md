@@ -16,9 +16,48 @@ array zbiór B
 int n
 ```
 
-Pierwsze proponowane rozwiązanie bazuje na jednej procedurze `test`, która na wejściu przyjmuje trzy powyższe parametry. Pierwszym krokiem jest określenie długości dwóch zbiorów. Algorytmy zwracające liczbę elementów tablicy stanowią część bibliotek standardowych we wszystkich językach programowania. Liczba elementów zbioru `A` przypisana zostaje do zmiennej pomocniczej `len_A`, natomiast liczba elementów zbioru `B` do zmiennej pomocniczej `len_B`. W procedurze należy też utworzyć dodatkowe dwie zmienne pomocnicze `i` oraz `j` ustawione na 0. Zmienne te będą wykorzystywane w pętli do ustawiania ideksów dwóch tablic otrzymanych na wejsciu. Zmienna `i` trzyma wartość aktualnego indeksu zbioru `A`, natomiast zmienna `j` wartość indeksu zbioru `B`. Pętlą wykorzystywaną do zwrócenia różnicy zbiorów mniejszych od zadanej liczby naturalnej jest pętla '`while`. Warunek w pętli zostaje określony następująco: dopóki indeks `i` jest mniejszy od `len_A` oraz indeks `j` jest mniejszy od `len_B` oraz wartość `A[i]` jest mniejsza od zadanej liczby naturalnej `n` wykonuj
+Pierwsze proponowane rozwiązanie bazuje na jednej procedurze `test`, która na wejściu przyjmuje trzy powyższe parametry. Pierwszym krokiem jest określenie długości dwóch zbiorów. Algorytmy zwracające liczbę elementów tablicy stanowią część bibliotek standardowych we wszystkich językach programowania. 
+Liczba elementów zbioru `A` przypisana zostaje do zmiennej pomocniczej `len_A`, natomiast liczba elementów zbioru `B` do zmiennej pomocniczej `len_B`. 
+W procedurze należy też utworzyć dodatkowe dwie zmienne pomocnicze `i` oraz `j` ustawione na 0. Zmienne te będą wykorzystywane w pętli do ustawiania ideksów dwóch tablic otrzymanych na wejsciu. Zmienna `i` trzyma wartość aktualnego indeksu zbioru `A`, natomiast zmienna `j` wartość indeksu zbioru `B`. Pętlą wykorzystywaną do zwrócenia różnicy zbiorów mniejszych od zadanej liczby naturalnej jest pętla '`while`. Warunek w pętli zostaje określony następująco: dopóki indeks `i` jest mniejszy od `len_A` oraz indeks `j` jest mniejszy od `len_B` oraz wartość `A[i]` jest mniejsza od zadanej liczby naturalnej `n` wykonuj sprawdzenie:
+jeżeli wartość `A[i]` jest mniejsza od wartości `B[i]` to przypisz do zmiennej `new_array` wartość `A[i]` oraz zwiększ wartość `i` o jeden. W innym przypadku, jeżeli wartość `A[i]` jest większa od wartości `B[i]` to zwiększ wartość `j` o jeden. Jeżeli żaden z warunków nie zachodzi, zwiększ indeks `i` oraz indeks `j` o jeden.
+Procedura zwraca `new_array`, czy podzbiór, który zawiera różnice zbioru `A` i `B` i a wartość ostatniego elementu jest mniejsza od zadanej liczby naturalnej.
 
+```python 
+def symmDiff(arr1, arr2):
+    # Traverse both arrays
+    # simultaneously.
+    n = len(arr1)
+    m = len(arr2)
 
+    i = 0
+    j = 0
+    tab = []
+    while (i < n and j < m and arr1[i] < 3):
+
+        # Print smaller element
+        # and move ahead in
+        # array with smaller
+        # element
+        if (arr1[i] < arr2[j]):
+
+            print(arr1[i])
+            tab.append(arr1[i])
+            i += 1
+
+        elif (arr2[j] < arr1[i]):
+
+            j += 1
+
+        # If both elements
+        # same, move ahead
+        # in both arrays.
+        else:
+
+            i += 1
+            j += 1
+
+    return tab
+```
 
 Zadany algorytm `test` można podzielić na dwie podprocedury:
 1.  `diff`, która na wejściu przyjmuje dwa zbiory `A` i `B` a na wyjściu zwraca różnicę zbiorów - zbiór `C`
