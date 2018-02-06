@@ -75,8 +75,9 @@ Implementacja LCS na potrzeby tego zadania wygląda następująco:
 * procedura na wejściu przyjmuje dwa parametry `A` i `B`, tworzona jest też zmienna pomocnicza `a`, która będzie matrycą
 * w pierwszym kroku wykonana zostanie pętla for, gdzie indeks `i` ma wartość początkową długość zbioru `A` - 1, z warunkiem, że `i` >= 0 oraz deinkrementacją `i` o 1
 * kolejny krok to pętla wewnętrzna, indeks `j` ma wartość początkową długość zbioru `B` - 1, z warunkiem, że `j` >= 0 oraz deinkrementacją `j` o 1
-* w pętli wewnętrznej sprawdzany jest warunek: jeżeli wartość `A[i]` jest równa  `B[j]`, to przypisz do matrycy a[i][j] wartość - wykonywane jest kolejne sprawdzenie jeżeli jest ustawiona wartość w a[i + 1][j + 1] to dodaj do niej 1, jeżeli nie, to ustaw na 1 - jeżeli pierwszy warunek nie jest spełniony wartość matrycy  jest ustawiona z wykorzystaniem funkcji max, która porównuje dwie wartości. Pierwsza to - następuje sprawdzenie jeżeli ustawiona jest wartość a[i + 1][j]), to przypisz tą wartość, jeżeli nie przypisz 0. Druga wartość również wykorzystuje ind=ftrukcję warunkową - następuje sprawdzenie jeżeli ustawiona jest wartość a[i][j+1]), to przypisz tą wartość, jeżeli nie przypisz 0
+* w pętli wewnętrznej sprawdzany jest warunek: jeżeli wartość `A[i]` jest równa  `B[j]`, to przypisz do matrycy a[i][j] wartość - wykonywane jest kolejne sprawdzenie jeżeli jest ustawiona wartość w a[i + 1][j + 1] to dodaj do niej 1, jeżeli nie, to ustaw na 1 - jeżeli pierwszy warunek nie jest spełniony wartość matrycy  jest ustawiona z wykorzystaniem funkcji max, która porównuje dwie wartości. Pierwsza to - następuje sprawdzenie jeżeli ustawiona jest wartość a[i + 1][j]), to przypisz tą wartość, jeżeli nie przypisz 0. Druga wartość również wykorzystuje ind=ftrukcję warunkową - następuje sprawdzenie jeżeli ustawiona jest wartość a[i][j+1]), to przypisz tą wartość, jeżeli nie przypisz 0.
 Na przykładzie i = 3 i j = 4
+- A[i] = 5 a B[i] = 8: pierwszy warunek równości nie sostał spełniony, więc przechodzim do instrukcji else. 
 [[img/imageedit_4_4490547917.png]]
 [[img/imageedit_3_9636428400.png]] 
 
