@@ -59,16 +59,25 @@ def symmDiff(arr1, arr2):
     return tab
 ```
 
-Zadany algorytm `test` można podzielić na dwie podprocedury:
+Powyższy algorytm jest jednym z możliwoch. Kolejne rozwiązanie wykorzystuje podprocedurę `diff`, która zwraca różnicę tablicę oraz podprocedurę `test2`:
 1.  `diff`, która na wejściu przyjmuje dwa zbiory `A` i `B` a na wyjściu zwraca różnicę zbiorów - zbiór `C`
 2. `tests2`, która na wejściu przyjmuje zbiór `C` oraz zadaną liczbę naturalną `n`, a na wyjściu zwraca podzbiór zbioru `C`, którego elementy są mniejsze od `n` 
 
 ### Podprocedura `diff`
 
-Algorytm zwracający różnicę dwóch zbiorów jest w algorytmice tematem dobrze rozwinętym i w zadanym algorytmie wykorzstane zostanie istniejące rozwiązanie. 
-1. Longest Common Subsequence, czyli Najdłuższy Wspólny Podciąg jest algorytmem wykorzystywanym współcześnie 
-2. Paul Heckel’s diff algorithm
-3. EUGENE W. MYERS
+Algorytm zwracający różnicę dwóch zbiorów jest w algorytmice tematem dobrze rozwinętym i w zadanym algorytmie wykorzystane zostanie istniejące rozwiązanie - zostanie wykorzystany algorytm Longest Common Subsequence, czyli Najdłuższy Wspólny Podciąg. 
+LCS jest algorytmem pozwalającym na znalezienie najdłuższej wspólnej sekwencji w dwóch porównywanych łańcuchach. Na wyjściu zwracana jest podsekwencja/podzbiór, która pojawia się w sekwencjach, ale nie musi być ciągła. Przykładem może być ciąg znaków:
+X = 'ACCDEK`
+Y = 'AEKTX'
+Najdłuższy wspólny podciąg to `AEK`
+
+Implementacja LCS na potrzeby tego zadania wygląda następująco:
+* procedura na wejściu przyjmuje dwa parametry `A` i `B`, tworzona jest też zmienna pomocnicza `a`, która będzie matrycą
+* w pierwszym kroku wykonana zostanie pętla for, gdzie indeks `i` ma wartość początkową długość zbioru `A` - 1, z warunkiem, że `i` >= 0 oraz deinkrementacją `i` o 1
+* kolejny krok to pętla wewnętrzna, indeks `j` ma wartość początkową długość zbioru `B` - 1, z warunkiem, że `j` >= 0 oraz deinkrementacją `j` o 1
+* w pętli wewnętrznej sprawdzany jest warunek: jeżeli wartość `A[i]` jest równa  `B[j]`, to przypisz do matrycy a[i][j] wartość - wykonywane jest kolejne sprawdzenie jeżeli jest ustawiona wartość w a[i + 1][j + 1] to dodaj do niej 1, jeżeli nie, to ustaw na 1
+
+
 
 Zadany algorytm składa się z dwóch części:
 1. Różnica zbiorów `A` i `B` - return zbiór `C`
