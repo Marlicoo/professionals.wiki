@@ -77,8 +77,6 @@ Implementacja LCS na potrzeby tego zadania wygląda następująco:
 * kolejny krok to pętla wewnętrzna, indeks `j` ma wartość początkową długość zbioru `B` - 1, z warunkiem, że `j` >= 0 oraz deinkrementacją `j` o 1
 * w pętli wewnętrznej sprawdzany jest warunek: jeżeli wartość `A[i]` jest równa  `B[j]`, to przypisz do matrycy a[i][j] wartość - wykonywane jest kolejne sprawdzenie jeżeli jest ustawiona wartość w a[i + 1][j + 1] to dodaj do niej 1, jeżeli nie, to ustaw na 1
 
-
-
 Zadany algorytm składa się z dwóch części:
 1. Różnica zbiorów `A` i `B` - return zbiór `C`
 2. Return podzbior `C`, którego elementy są mniejsze od `n`
