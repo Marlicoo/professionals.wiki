@@ -118,6 +118,8 @@ Krok 3
   * pierwsze sprawdzenie czy `A[1]` jest równe `B[2]`, warunek nie zostaje spełniony, bo `A[1]` = 1, a `B[2]` = 3.
   * przejście do sprawdzenia elseif, czy `a[2][2]` jest większe bądź równe `a[1][3]`, warunek zostaje spełniony, do tablicy toReturn dodawana jest wartość z `A[i]`, a indeks `i` zwiększany jest o 1
 
+[[img/imageedit_6_9307759050.png]]
+
 Krok 4
   * pierwsze sprawdzenie czy `A[2]` jest równe `B[2]`, warunek zostaje spełniony, następuje zwiększenie `i` oraz `j` o 1
 
@@ -129,6 +131,16 @@ Krok 6
   * pierwsze sprawdzenie czy `A[4]` jest równe `B[3]`, warunek nie zostaje spełniony, bo `A[0]` = 1, a `B[0]` = 0.
   * przejście do sprawdzenia elseif, czy `a[1][0]` jest większe bądź równe `a[0][1]`, warunek nie zostaje spełniony
   * przejście do else, czyli zwiekszenie `j` o 1
+
+[[img/imageedit_7_9502733305.png]]
+
+Krok 7
+  * pierwsze sprawdzenie czy `A[4]` jest równe `B[4]`, warunek zostaje spełniony, następuje zwiększenie `i` oraz `j`.
+
+[[img/imageedit_4_7841386325.png]]
+
+Krok 8
+  * pętla while kończy działanie indeks `i` = 5, czyli nie jest spełniony warunek `i` < `m`, bo `m` wynosi 4
 
 Zadany algorytm składa się z dwóch części:
 1. Różnica zbiorów `A` i `B` - return zbiór `C`
