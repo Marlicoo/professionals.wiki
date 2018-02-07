@@ -75,11 +75,60 @@ Implementacja LCS na potrzeby tego zadania wygląda następująco:
 * procedura na wejściu przyjmuje dwa parametry `A` i `B`, tworzona jest też zmienna pomocnicza `a`, która będzie matrycą
 * w pierwszym kroku wykonana zostanie pętla for, gdzie indeks `i` ma wartość początkową długość zbioru `A` - 1, z warunkiem, że `i` >= 0 oraz deinkrementacją `i` o 1
 * kolejny krok to pętla wewnętrzna, indeks `j` ma wartość początkową długość zbioru `B` - 1, z warunkiem, że `j` >= 0 oraz deinkrementacją `j` o 1
-* w pętli wewnętrznej sprawdzany jest warunek: jeżeli wartość `A[i]` jest równa  `B[j]`, to przypisz do matrycy a[i][j] wartość - wykonywane jest kolejne sprawdzenie jeżeli jest ustawiona wartość w a[i + 1][j + 1] to dodaj do niej 1, jeżeli nie, to ustaw na 1 - jeżeli pierwszy warunek nie jest spełniony wartość matrycy  jest ustawiona z wykorzystaniem funkcji max, która porównuje dwie wartości. Pierwsza to - następuje sprawdzenie jeżeli ustawiona jest wartość a[i + 1][j]), to przypisz tą wartość, jeżeli nie przypisz 0. Druga wartość również wykorzystuje ind=ftrukcję warunkową - następuje sprawdzenie jeżeli ustawiona jest wartość a[i][j+1]), to przypisz tą wartość, jeżeli nie przypisz 0.
-Na przykładzie i = 3 i j = 4
-- A[i] = 5 a B[i] = 8: pierwszy warunek równości nie sostał spełniony, więc przechodzim do instrukcji else. 
+* w pętli wewnętrznej sprawdzany jest warunek: 
+   * jeżeli wartość `A[i]` jest równa  `B[j]`, to przypisz do matrycy a[i][j] wartość:
+     * wykonywane jest kolejne sprawdzenie jeżeli jest ustawiona wartość w a[i + 1][j + 1] to dodaj do niej 1
+     * jeżeli nie, to ustaw na 1  
+   * jeżeli wartość `A[i]` nie jest równa  `B[j]` wartość matrycy  jest ustawiona z wykorzystaniem funkcji max, która porównuje dwie wartości, czyli następują dwa sprawdzenia. 
+     * pierwsza wartość: jeżeli ustawiona jest wartość a[i + 1][j]), to przypisz tą wartość, jeżeli nie przypisz 0. 
+     * druga wartość również wykorzystuje instrukcję warunkową - następuje sprawdzenie jeżeli ustawiona jest wartość a[i][j+1]), to przypisz tą wartość, jeżeli nie przypisz 0.
+     * przypisz do `a[i][j]` wiekszą z otrzymanych dwóch powyższych liczb `a[i + 1][j]` `a[i][j + 1]`
+
+Poniższy rysunek obrazuje zachowanie algorytmu dla danych wejściowych podanych w zadaniu i aktualnych indeksów `i` = 3 i `j` = 4
+* `A[i]` = 5 a `B[j]` = 8: pierwszy warunek równości nie sostał spełniony, więc przechodzimy do instrukcji else. 
+* wybieramy liczbę większą z dwóch następujących:
+  * jeżeli ustawiona jest wartość a[3 + 1][4]), to przypisz tą wartość, jeżeli nie przypisz 0. Zgodnie z rysunkiem w matrycy `a[4][4]` ustawiona jest wartość 1, czyli szukana wartość to 1
+  * jeżeli ustawiona jest wartość a[3][4 + 1]), to przypisz tą wartość, jeżeli nie przypisz 0. Zgodnie z rysunkiem w matrycy `a[3][5]` ustawiona jest wartość 0, czyli szukana wartość to 0
+  * wybieramy większą z dwóch powyższych liczb i przypisujemy do `a[3][4]`, czyli jest to 1
+
 [[img/imageedit_4_4490547917.png]]
+
+Po wykonaniu się wszystkich iteracji otrzymamy poniższą matrycę - na czerwono oznaczone zostały punkty dopasowania. Jest ona zwracana na wyjściu.
+
 [[img/imageedit_3_9636428400.png]] 
+
+Dalsza część algorytmu bazuje na otrzymanej matrycy. Indeksy `i` oraz `j` zostają ustawione na 0. Tworzona jest też zmienna pomocnicza `toReturn`, która jest tablicą.
+ * w pętli `while` dopóki indeks `i` jest mniejszy od zmiennej `m` i indeks `j` jest mniejszy od zmiennej `n` wykonuj
+    * jeżeli wartość `A[i]` jest równa `B[j]` zwiększ `i` oraz `j` o 1
+    * w przecinym razie, jeżeli jest ustawiona wartość w matrycy `a[i + 1][j]`, to ją weź, jeżeli nie to ustaw na 0 i porównaj z `a[i][j + 1]` - jeżeli nie jest ustawiona, to przypisz 0. Gdy `a[i + 1][j]` jest >= `a[i][`j + 1]` dodaj wartość `A[i]` do `toReturn` i zwiększ `i` o 1
+    * jeżeli nie zachodzi żaden z powyższych warunków, to zwiększ `j` o 1
+  * zwróć toReturn
+
+Działanie pętli while algorytmu na przykładzie danych wejściowych :
+
+Krok 1
+  * pierwsze sprawdzenie czy `A[0]` jest równe `B[0]`, warunek nie zostaje spełniony, bo `A[0]` = 1, a `B[0]` = 0.
+  * przejście do sprawdzenia elseif, czy `a[1][0]` jest większe bądź równe `a[0][1]`, warunek nie zostaje spełniony
+  * przejście do else, czyli zwiekszenie `j` o 1
+
+Krok 2 
+  * pierwsze sprawdzenie czy `A[0]` jest równe `B[1]`, warunek zostaje spełniony, następuje zwiększenie `i` oraz `j` o  1
+  
+Krok 3
+  * pierwsze sprawdzenie czy `A[1]` jest równe `B[2]`, warunek nie zostaje spełniony, bo `A[1]` = 1, a `B[2]` = 3.
+  * przejście do sprawdzenia elseif, czy `a[2][2]` jest większe bądź równe `a[1][3]`, warunek zostaje spełniony, do tablicy toReturn dodawana jest wartość z `A[i]`, a indeks `i` zwiększany jest o 1
+
+Krok 4
+  * pierwsze sprawdzenie czy `A[2]` jest równe `B[2]`, warunek zostaje spełniony, następuje zwiększenie `i` oraz `j` o 1
+
+Krok 5
+  * pierwsze sprawdzenie czy `A[3]` jest równe `B[3]`, warunek nie zostaje spełniony.
+  * przejście do sprawdzenia elseif, czy `a[4][3]` jest większe bądź równe `a[3][4]`, warunek zostaje spełniony, do tablicy toReturn dodawana jest wartość z `A[i]`, a indeks `i` zwiększany jest o 1
+
+Krok 6
+  * pierwsze sprawdzenie czy `A[4]` jest równe `B[3]`, warunek nie zostaje spełniony, bo `A[0]` = 1, a `B[0]` = 0.
+  * przejście do sprawdzenia elseif, czy `a[1][0]` jest większe bądź równe `a[0][1]`, warunek nie zostaje spełniony
+  * przejście do else, czyli zwiekszenie `j` o 1
 
 Zadany algorytm składa się z dwóch części:
 1. Różnica zbiorów `A` i `B` - return zbiór `C`
