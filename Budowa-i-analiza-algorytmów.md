@@ -17,6 +17,7 @@ int limiter
 ```
 
 1. Rozwiązanie nr 1
+
 Pierwszym krokiem jest ustawienie zmiennych pomocniczych:
 ```
 int n  liczba elementów zbioru A
@@ -34,6 +35,7 @@ array diff różnica zbiorów
    Po wykonaniu się pętli while, która może zatrzymać się z trzech powodów, tj. wszystkie wartości w tablicy `A` zostały sprawdzone, co oznacza, że otrzymamy różnicę zbiorów już na tym etapie, lub wszytkie wartości w tablicy `B` zostały sprawdzone, co oznacza, że w tablicy `diff` nie muszą znajdować się wszystkie poszukiwane liczby, albo wartość `A[i]` jest mniejsza od zadanej liczby, co oznacza, że można zakończyć działanie algorytmu. Na ewentualność drugiego przypadku - a może on wystąpić, gdy długośc tablicy `B` będzie krótsza od tablicy `A` lub odległości pomiędzy wartościami `A` i `B` będą duże- należy dokonać sprawdzenia czy indeks 'j' jest równy `n` i aktualna wartość `i` jest mniejsza od `m` oraz wartość `A[i]` jest mniejsza od zmiennej `limiter`. Oznacza to, że pętla while zakończyła działanie z powodu drugiego przypadku. W takiej sytuacji należy wykonać dodatkową pętlę while, która będzie iterować po tablicy `A` od momentu zakończenia wywoływania się poprzedniej pętli - zmienna `i` ma wartość ostatniego sprawdzanego indeksu do momentu kiedy `i` będzie mniejsze od `m` i `A[i]` będzie mniejsze od zadanej liczby. Wewnątrz pętli do zmiennej `diff` przypisywane są wartości `A[i]`. Po wykonaniu się pętli zwracana zostaje `diff`. Gdy drugi przypadek nie zachodzi, to po wykonaiu się petli zwracana zostaje tablica `diff`
 
 2. Rozwiązanie nr 2
+
 Kolejne rozwiązanie wykorzystuje w procedurze `array_diff_with_limiter` podprocedurę `lcs` opartą o algorytm Longest Common Subsequence, czyli Najdłuższy Wspólny Podciąg. LCS jest algorytmem pozwalającym na znalezienie najdłuższej wspólnej sekwencji w dwóch porównywanych łańcuchach. Na wyjściu zwracana jest podsekwencja/podzbiór, która pojawia się w sekwencjach, ale nie musi być ciągła. 
 Pierwszym krokiem jest ustawienie zmiennych pomocniczych:
 ```
@@ -72,80 +74,26 @@ array matrix
      * druga wartość również wykorzystuje instrukcję warunkową - następuje sprawdzenie jeżeli ustawiona jest wartość `matrix[i][j+1]`, to przypisz tą wartość, jeżeli nie ustaw 0.
      * przypisz do `matrix[i][j]` wiekszą z otrzymanych liczb `a[i + 1][j]` `a[i][j + 1]`
 * po wykonaniu się iteracji zwrócona zostaje matryca `matrix` i algorytm kończy działanie
-
-Dalsza część algorytmu bazuje na otrzymanej matrycy. Indeksy `i` oraz `j` zostają ustawione na 0. Tworzona jest też zmienna pomocnicza `toReturn`, która jest tablicą.
- * w pętli `while` dopóki indeks `i` jest mniejszy od zmiennej `m` i indeks `j` jest mniejszy od zmiennej `n` wykonuj
+---
+Dalsza część algorytmu bazuje na otrzymanej matrycy. 
+ * w pętli `while` dopóki indeks `i` jest mniejszy od zmiennej `m` i indeks `j` jest mniejszy od zmiennej `n`, oraz `A[i]` jest mniejsza od zmiennej `limiter` wykonuj
     * jeżeli wartość `A[i]` jest równa `B[j]` zwiększ `i` oraz `j` o 1
-    * w przecinym razie, jeżeli jest ustawiona wartość w matrycy `a[i + 1][j]`, to ją weź, jeżeli nie to ustaw na 0 i porównaj z `a[i][j + 1]` - jeżeli nie jest ustawiona, to przypisz 0. Gdy `a[i + 1][j]` jest >= `a[i][`j + 1]` dodaj wartość `A[i]` do `toReturn` i zwiększ `i` o 1
+    * w przecinym razie, jeżeli jest ustawiona wartość w matrycy `matrix[i + 1][j]`, to ją weź, jeżeli nie to ustaw na 0 i porównaj z `matrix[i][j + 1]` - jeżeli nie jest ustawiona, to przypisz 0. Gdy `matrix[i + 1][j]` jest >= `matrix[i][j + 1]` dodaj wartość `A[i]` do `diff` i zwiększ `i` o 1
     * jeżeli nie zachodzi żaden z powyższych warunków, to zwiększ `j` o 1
-  * zwróć toReturn
-  
+  * zwróć `diff` i zakończ działanie algorytmu
 
 
-Pierwsze proponowane rozwiązanie bazuje na jednej procedurze `test`, która na wejściu przyjmuje trzy powyższe parametry. Pierwszym krokiem jest określenie długości dwóch zbiorów. Algorytmy zwracające liczbę elementów tablicy stanowią część bibliotek standardowych we wszystkich językach programowania. 
-Liczba elementów zbioru `A` przypisana zostaje do zmiennej pomocniczej `len_A`, natomiast liczba elementów zbioru `B` do zmiennej pomocniczej `len_B`. 
-W procedurze należy też utworzyć dodatkowe dwie zmienne pomocnicze `i` oraz `j` ustawione na 0. Zmienne te będą wykorzystywane w pętli do ustawiania ideksów dwóch tablic otrzymanych na wejsciu. Zmienna `i` trzyma wartość aktualnego indeksu zbioru `A`, natomiast zmienna `j` wartość indeksu zbioru `B`. Pętlą wykorzystywaną do zwrócenia różnicy zbiorów mniejszych od zadanej liczby naturalnej jest pętla '`while`. Warunek w pętli zostaje określony następująco: dopóki indeks `i` jest mniejszy od `len_A` oraz indeks `j` jest mniejszy od `len_B` oraz wartość `A[i]` jest mniejsza od zadanej liczby naturalnej `n` wykonuj sprawdzenie:
-jeżeli wartość `A[i]` jest mniejsza od wartości `B[i]` to przypisz do zmiennej `new_array` wartość `A[i]` oraz zwiększ wartość `i` o jeden. W innym przypadku, jeżeli wartość `A[i]` jest większa od wartości `B[i]` to zwiększ wartość `j` o jeden. Jeżeli żaden z warunków nie zachodzi, zwiększ indeks `i` oraz indeks `j` o jeden.
-Procedura zwraca `new_array`, czy podzbiór, który zawiera różnice zbioru `A` i `B` i a wartość ostatniego elementu jest mniejsza od zadanej liczby naturalnej.
+3. Rozwiązanie nr 3 
 
-```python 
-def symmDiff(arr1, arr2):
-    # Traverse both arrays
-    # simultaneously.
-    n = len(arr1)
-    m = len(arr2)
+Ostatnia propozycja bazuje na  wbudowanych w biblioteki standardowe funkcjach `diff`. Implementacja funkcji oparta jest  na algorytmie Myers\`a. Pierwszy krok to sprawdzenie czy tablice `A` lub `B` nie są puste, jeżeli warunek jest spełniony zwróć `A` i zakończ. W przeciwny razie stwórz zmienną `new_array` i przypisz do niej wynik działania funkcji `diff`. W wyniku działania funkcji otrzymamy wszystkie liczby występujące w tablicy `A` a nie występujące w tablicy `B`. 
+Kolejny krok to uzyskanie tablicy, w której będą liczby mniejsze od zmiennej `limiter`. Wykonana zostanie pętla `while`. Ustawiamy wartość `i` na 0, warunek wykonywania na `new_arraj[$]` mniejsze od `limiter` i `i` mniejsze od liczby elementów tablicy. Tworzymy również zmienną pomocniczą `diff` do której będą przypisywane wartości spełniające warunek. W pętli po dodaniu do tablicy `diff` aktualnej wartości zwiększamy `i` o 1.
+Po wykonaniu pętli procedura zwraca tablicę `diff`.
 
-    i = 0
-    j = 0
-    tab = []
-    while (i < n and j < m and arr1[i] < 3):
+## Diagram
 
-        # Print smaller element
-        # and move ahead in
-        # array with smaller
-        # element
-        if (arr1[i] < arr2[j]):
-
-            print(arr1[i])
-            tab.append(arr1[i])
-            i += 1
-
-        elif (arr2[j] < arr1[i]):
-
-            j += 1
-
-        # If both elements
-        # same, move ahead
-        # in both arrays.
-        else:
-
-            i += 1
-            j += 1
-
-    return tab
-```
-
-Powyższy algorytm jest jednym z możliwoch. Kolejne rozwiązanie wykorzystuje podprocedurę `diff`, która zwraca różnicę tablicę oraz podprocedurę `test2`:
-1.  `diff`, która na wejściu przyjmuje dwa zbiory `A` i `B` a na wyjściu zwraca różnicę zbiorów - zbiór `C`
-2. `tests2`, która na wejściu przyjmuje zbiór `C` oraz zadaną liczbę naturalną `n`, a na wyjściu zwraca podzbiór zbioru `C`, którego elementy są mniejsze od `n` 
-
-### Podprocedura `diff`
-
-Algorytm zwracający różnicę dwóch zbiorów jest w algorytmice tematem dobrze rozwinętym i w zadanym algorytmie wykorzystane zostanie istniejące rozwiązanie - zostanie wykorzystany algorytm Longest Common Subsequence, czyli Najdłuższy Wspólny Podciąg. 
-LCS jest algorytmem pozwalającym na znalezienie najdłuższej wspólnej sekwencji w dwóch porównywanych łańcuchach. Na wyjściu zwracana jest podsekwencja/podzbiór, która pojawia się w sekwencjach, ale nie musi być ciągła. Przykładem może być ciąg znaków:
-X = 'ACCDEK`
-Y = 'AEKTX'
-Najdłuższy wspólny podciąg to `AEK`
-
-
-    
-
-&nbsp;
-&nbsp;
-&nbsp;
-
-
-
+1. Rozwiązanie nr 1
+2. Rozwiązanie nr 2
+3. Rozwiązanie nr 3
 
 ## Symulacja działania
 
